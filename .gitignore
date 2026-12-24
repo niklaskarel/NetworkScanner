@@ -1,0 +1,22 @@
+# Build output
+build/
+out/
+
+# Visual Studio
+.vs/
+*.suo
+
+# Qt Creator
+*.user
+*.user.*
+.qtcreator/
+
+# CLion
+.idea/
+cmake-build-*/
+
+# VS Code
+.vscode/
+
+# Local CMake presets
+CMakeUserPresets.json

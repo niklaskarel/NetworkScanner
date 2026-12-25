@@ -14,6 +14,20 @@ endif()
 set(OUTPUT_DIR "${CMAKE_BINARY_DIR}" CACHE PATH "Output path")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${OUTPUT_DIR}")
 
+# Input: find memory errors while the program runs
+option(SANITIZE "Build with the address sanitizer" OFF)
+if(SANITIZE)
+    if(MSVC)
+        # The address sanitizer does not work with these two debug features
+        string(REPLACE "/RTC1" "" CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG}")
+        add_link_options(/INCREMENTAL:NO)
+        add_compile_options(/fsanitize=address)
+    else()
+        add_compile_options(-fsanitize=address -fno-omit-frame-pointer)
+        add_link_options(-fsanitize=address)
+    endif()
+endif()
+
 find_package(Qt6 6.8 REQUIRED COMPONENTS Core Network Widgets)
 qt_standard_project_setup()
 
